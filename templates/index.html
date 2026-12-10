@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard — ML Threat Engine</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="wave-line"></div>
+    </div>
+
+    <div class="workspace">
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar" aria-label="Primary Navigation">
+            <div class="sidebar-brand">
+                <div class="brand-emblem" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="M9.5 13.5c0-2.5 2-4.5 5-4.5 0 3-2 5-5 4.5z"/>
+                        <path d="M9.5 13.5 13 10"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="sidebar-title">PhishGuard</div>
+                    <div class="sidebar-sub">ML Threat Engine</div>
+                </div>
+            </div>
+
+            <nav class="side-nav" role="tablist">
+                <button type="button" class="side-link active" data-tab="scanner" role="tab" aria-selected="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+                    <span>URL Scanner</span>
+                </button>
+                <button type="button" class="side-link" data-tab="batch" role="tab" aria-selected="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 9 4.9-9 4.9L3 6.9 12 2Z"/><path d="m3 12 9 4.9 9-4.9"/><path d="m3 17.1 9 4.9 9-4.9"/></svg>
+                    <span>Bulk Scan</span>
+                </button>
+                <button type="button" class="side-link" data-tab="insights" role="tab" aria-selected="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17v-9"/></svg>
+                    <span>Model Insights</span>
+                </button>
+                <button type="button" class="side-link" data-tab="history" role="tab" aria-selected="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    <span>Scan History</span>
+                </button>
+                <button type="button" class="side-link" data-tab="dataset" role="tab" aria-selected="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+                    <span>Dataset</span>
+                </button>
+                <button type="button" class="side-link" data-tab="about" role="tab" aria-selected="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                    <span>About Project</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-badge-card">
+                    <span class="dot-live"></span>
+                    <div>
+                        <strong>Localhost Active</strong>
+                        <span id="server-address">Port 8000 &middot; SQLite Ready</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN WORKSPACE -->
+        <div class="main-area">
+            <header class="main-header">
+                <div>
+                    <h1>PhishGuard</h1>
+                    <p>Real-Time URL Lexical Inspection &amp; Phishing Classification</p>
+                </div>
+                <button type="button" id="theme-toggle-btn" class="theme-toggle" title="Toggle Dark / Light theme" aria-label="Toggle theme">
+                    <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg id="theme-icon-sun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </button>
+            </header>
+
+            <!-- 4 KPI STAT CARDS -->
+            <section class="kpi-strip" aria-label="Live Scan Summary">
+                <div class="stat-card">
+                    <div class="stat-icon lime">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+                    </div>
+                    <div>
+                        <div class="stat-num" id="stat-total">0</div>
+                        <div class="stat-lbl">Scanned URLs</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon warn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10.29 3.86-8.48 14.14A2 2 0 0 0 3.53 21h16.94a2 2 0 0 0 1.72-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                    </div>
+                    <div>
+                        <div class="stat-num" id="stat-phishing">0</div>
+                        <div class="stat-lbl">Phishing Detected</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon safe">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </div>
+                    <div>
+                        <div class="stat-num" id="stat-safe">0</div>
+                        <div class="stat-lbl">Safe URLs</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon lime">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.5 2a2.5 2.5 0 0 1 2.45 2h.1A2.5 2.5 0 0 1 17 4.5c0 .44-.11.86-.32 1.22A3.5 3.5 0 0 1 19.5 9c0 .7-.2 1.35-.55 1.9A3.5 3.5 0 0 1 18 17.5a2.5 2.5 0 0 1-3.5 2.3V22h-5v-2.2A2.5 2.5 0 0 1 6 17.5a3.5 3.5 0 0 1-.95-6.6A3.5 3.5 0 0 1 7.32 5.72 2.5 2.5 0 0 1 9.5 2Z"/></svg>
+                    </div>
+                    <div>
+                        <div class="stat-title" id="models-status-title">Models Ready</div>
+                        <div class="stat-status" id="server-status">
+                            <span class="dot"></span>
+                            <span>Checking...</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 1: URL SCANNER -->
+            <section id="tab-scanner" class="tab-panel active">
+                <div class="card hero-card">
+                    <div class="hero-shield" aria-hidden="true">
+                        <svg viewBox="0 0 96 96" fill="none">
+                            <defs>
+                                <linearGradient id="shieldGrad" x1="16" y1="8" x2="80" y2="88" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#bef264" stop-opacity="0.9"/>
+                                    <stop offset="100%" stop-color="#22c55e" stop-opacity="0.25"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M48 8L16 20V46C16 66.5 29.8 83.2 48 88C66.2 83.2 80 66.5 80 46V20L48 8Z" fill="url(#shieldGrad)" stroke="#a3e635" stroke-width="2.5"/>
+                            <rect x="36" y="43" width="24" height="20" rx="4" fill="#0b1f12" stroke="#bef264" stroke-width="2"/>
+                            <path d="M41 43V37C41 33.1 44.1 30 48 30C51.9 30 55 33.1 55 37V43" stroke="#bef264" stroke-width="2.2" stroke-linecap="round"/>
+                            <circle cx="48" cy="53" r="2.5" fill="#bef264"/>
+                        </svg>
+                    </div>
+
+                    <h2>Inspect a URL in <span class="accent-lime">Real Time</span></h2>
+                    <p class="subtitle">
+                        Extracts 21 structural, lexical, and entropy features and classifies the URL using trained Random Forest &amp; XGBoost models.
+                    </p>
+
+                    <form id="scan-form" class="scan-form">
+                        <div class="input-shell">
+                            <span class="input-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                            </span>
+                            <input
+                                type="text"
+                                id="url-input"
+                                placeholder="Paste URL to analyze (e.g. https://github.com or http://secure-paypal-login.xyz/verify)"
+                                autocomplete="off"
+                                spellcheck="false"
+                                required
+                            >
+                            <button type="button" id="clear-input-btn" class="clear-input-btn hidden" aria-label="Clear URL input">&times;</button>
+                        </div>
+
+                        <select id="model-select" aria-label="Model selection">
+                            <option value="ensemble" selected>Ensemble (RF + XGB)</option>
+                            <option value="xgboost">XGBoost</option>
+                            <option value="random_forest">Random Forest</option>
+                        </select>
+
+                        <button type="submit" id="scan-btn" class="btn-lime">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                            <span class="btn-label">Analyze URL</span>
+                        </button>
+                    </form>
+
+                    <div class="samples-row">
+                        <span class="samples-label">Quick Presets:</span>
+                        <div id="sample-chips" class="chips"></div>
+                    </div>
+
+                    <div id="error-banner" class="error-banner hidden" role="alert"></div>
+                </div>
+
+                <!-- LIVE RESULT PANEL -->
+                <div id="result-section" class="result-section hidden">
+                    <div id="verdict-card" class="card verdict-card">
+                        <div class="verdict-layout">
+                            <div class="gauge-wrap">
+                                <svg class="risk-gauge" viewBox="0 0 120 120" aria-hidden="true">
+                                    <circle class="gauge-track" cx="60" cy="60" r="50" />
+                                    <circle id="gauge-arc" class="gauge-arc" cx="60" cy="60" r="50" />
+                                </svg>
+                                <div class="gauge-center">
+                                    <span id="risk-score" class="score-value">0%</span>
+                                    <span class="score-label">Risk Score</span>
+                                </div>
+                            </div>
+
+                            <div class="verdict-info">
+                                <div class="verdict-badges">
+                                    <span id="verdict-pill" class="verdict-pill">Legitimate</span>
+                                    <span class="meta-chip">Risk: <strong id="risk-level">Low</strong></span>
+                                    <span class="meta-chip">Confidence: <strong id="confidence-val">—</strong></span>
+                                    <span class="meta-chip">Engine: <strong id="active-model-name">—</strong></span>
+                                </div>
+                                <h2 id="verdict-title">Safe URL Verified</h2>
+                                <p id="scanned-url" class="scanned-url"></p>
+                                <div class="verdict-actions">
+                                    <button type="button" id="copy-report-btn" class="btn-ghost btn-sm">Copy JSON Report</button>
+                                    <button type="button" id="rescan-btn" class="btn-ghost btn-sm">Re-run Scan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="two-col">
+                        <div class="card">
+                            <div class="section-head">
+                                <h3>Classifier Consensus</h3>
+                                <span class="hint">Independent probabilities</span>
+                            </div>
+                            <div id="model-breakdown" class="model-breakdown"></div>
+
+                            <div class="section-head mt-20">
+                                <h3>Risk &amp; Trust Signals</h3>
+                                <span id="signals-count" class="hint"></span>
+                            </div>
+                            <ul id="signals-list" class="signals-list"></ul>
+                        </div>
+
+                        <div class="card">
+                            <div class="section-head">
+                                <h3>Top Model Drivers</h3>
+                                <span class="hint">Random Forest importance &amp; URL values</span>
+                            </div>
+                            <div id="top-features" class="top-features"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="section-head">
+                            <div>
+                                <h3>21 Extracted Lexical Features</h3>
+                                <span class="hint">Computed live by <code>src/feature_extraction.py</code></span>
+                            </div>
+                            <div class="filter-pills" id="feature-filters">
+                                <button type="button" class="filter-pill active" data-filter="all">All (21)</button>
+                                <button type="button" class="filter-pill" data-filter="nonzero">Non-Zero</button>
+                                <button type="button" class="filter-pill" data-filter="security">Security Flags</button>
+                                <button type="button" class="filter-pill" data-filter="structure">Structure &amp; Counts</button>
+                            </div>
+                        </div>
+                        <div id="features-grid" class="features-grid"></div>
+                    </div>
+                </div>
+
+                <!-- MIDDLE 2-COL: RECENT SCAN HISTORY + VALIDATION BENCHMARK -->
+                <div class="two-col">
+                    <div class="card">
+                        <div class="section-head">
+                            <div class="title-with-icon">
+                                <span class="card-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+                                </span>
+                                <div>
+                                    <h3>Recent Scan History</h3>
+                                    <span class="hint">Saved locally in SQLite — click any row to re-scan.</span>
+                                </div>
+                            </div>
+                            <button type="button" id="clear-history-btn" class="btn-ghost btn-sm">Clear</button>
+                        </div>
+                        <div id="history-list" class="history-list"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="section-head">
+                            <div class="title-with-icon">
+                                <span class="card-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17v-9"/></svg>
+                                </span>
+                                <div>
+                                    <h3>Validation Benchmark</h3>
+                                    <span class="hint">Evaluated on 35,305 held-out validation URLs.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="metrics-table-wrap" class="table-wrap">
+                            <p class="muted">Loading validation metrics...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM 2-COL: MODEL PERFORMANCE (F1) + KEY FEATURES USED (TOP 5) -->
+                <div class="two-col">
+                    <div class="card">
+                        <div class="section-head">
+                            <div class="title-with-icon">
+                                <span class="card-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/></svg>
+                                </span>
+                                <h3>Model Performance <span class="muted-inline">(F1-Score)</span></h3>
+                            </div>
+                        </div>
+                        <div id="f1-bars" class="f1-bars"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="section-head">
+                            <div class="title-with-icon">
+                                <span class="card-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 9 4.9-9 4.9L3 6.9 12 2Z"/><path d="m3 12 9 4.9 9-4.9"/><path d="m3 17.1 9 4.9 9-4.9"/></svg>
+                                </span>
+                                <h3>Key Features Used <span class="muted-inline">(Top 5)</span></h3>
+                            </div>
+                        </div>
+                        <div id="top5-chart" class="top5-chart"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: BULK SCAN -->
+            <section id="tab-batch" class="tab-panel">
+                <div class="card">
+                    <div class="section-head">
+                        <div>
+                            <h2>Bulk URL Scanner</h2>
+                            <p class="subtitle">Paste up to 50 URLs (one per line) to classify them together and export results as CSV.</p>
+                        </div>
+                        <button type="button" id="load-batch-samples-btn" class="btn-ghost btn-sm">Load Sample List</button>
+                    </div>
+
+                    <textarea
+                        id="batch-input"
+                        class="batch-textarea"
+                        rows="7"
+                        placeholder="https://www.google.com&#10;https://github.com/login&#10;http://192.168.1.45/login/verify-account.php&#10;http://secure-paypal-login-update.xyz/account/verify"
+                        spellcheck="false"
+                    ></textarea>
+
+                    <div class="batch-controls">
+                        <div class="batch-left">
+                            <select id="batch-model-select" aria-label="Bulk scan model">
+                                <option value="ensemble" selected>Ensemble (RF + XGB)</option>
+                                <option value="xgboost">XGBoost</option>
+                                <option value="random_forest">Random Forest</option>
+                            </select>
+                            <button type="button" id="run-batch-btn" class="btn-lime">Scan All URLs</button>
+                        </div>
+                        <button type="button" id="export-csv-btn" class="btn-ghost hidden">Download CSV</button>
+                    </div>
+
+                    <div id="batch-error" class="error-banner hidden" role="alert"></div>
+                </div>
+
+                <div id="batch-results-card" class="card hidden">
+                    <div class="section-head">
+                        <h3>Batch Scan Results</h3>
+                        <div id="batch-summary-pills" class="verdict-badges"></div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>URL</th>
+                                    <th>Verdict</th>
+                                    <th>Risk Score</th>
+                                    <th>Random Forest</th>
+                                    <th>XGBoost</th>
+                                </tr>
+                            </thead>
+                            <tbody id="batch-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: MODEL INSIGHTS -->
+            <section id="tab-insights" class="tab-panel">
+                <div class="insights-kpis" id="insights-kpis"></div>
+
+                <div class="card">
+                    <div class="section-head">
+                        <div>
+                            <h3>Model Evaluation Charts</h3>
+                            <span class="hint">Generated from held-out validation data — click any chart to zoom</span>
+                        </div>
+                    </div>
+                    <div id="figures-grid" class="figures-grid">
+                        <p class="muted">Loading model charts...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: SCAN HISTORY -->
+            <section id="tab-history" class="tab-panel">
+                <div class="card">
+                    <div class="section-head">
+                        <div>
+                            <h2>Full Scan History</h2>
+                            <p class="subtitle">Persistent SQLite log of analyzed URLs. Click "Inspect" to view full lexical features.</p>
+                        </div>
+                        <div class="history-toolbar">
+                            <input type="text" id="history-search" class="mini-input" placeholder="Filter by URL...">
+                            <select id="history-filter" aria-label="Filter verdict">
+                                <option value="all">All Verdicts</option>
+                                <option value="Phishing">Phishing Only</option>
+                                <option value="Legitimate">Legitimate Only</option>
+                            </select>
+                            <button type="button" id="export-history-btn" class="btn-ghost btn-sm">Export CSV</button>
+                            <button type="button" id="clear-history-full-btn" class="btn-ghost btn-sm">Clear All</button>
+                        </div>
+                    </div>
+                    <div id="full-history-wrap" class="table-wrap">
+                        <p class="muted">Loading scan history...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: DATASET -->
+            <section id="tab-dataset" class="tab-panel">
+                <div id="dataset-kpis" class="insights-kpis"></div>
+
+                <div class="two-col">
+                    <div class="card">
+                        <div class="section-head">
+                            <h3>Stratified Dataset Splits</h3>
+                            <span class="hint">70% Train / 15% Validation / 15% Test</span>
+                        </div>
+                        <div id="dataset-splits-wrap" class="table-wrap"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="section-head">
+                            <h3>Feature Value Verification</h3>
+                            <span class="hint">From <code>verify_feature_values.py</code></span>
+                        </div>
+                        <div id="feature-cmp-wrap" class="table-wrap"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="section-head">
+                        <h3>21 Engineered URL Lexical Features</h3>
+                        <span class="hint">Zero external web scraping — computed purely from URL strings</span>
+                    </div>
+                    <div id="feature-dict-grid" class="features-grid"></div>
+                </div>
+            </section>
+
+            <!-- TAB 6: ABOUT PROJECT -->
+            <section id="tab-about" class="tab-panel">
+                <div class="card">
+                    <h2>About PhishGuard</h2>
+                    <p class="subtitle">
+                        PhishGuard is an end-to-end machine learning phishing detection system built on the PhiUSIIL Phishing URL dataset. It protects users by extracting 21 lexical, structural, and entropy-based URL features without visiting or downloading potentially malicious pages.
+                    </p>
+
+                    <div class="pipeline-grid">
+                        <div class="pipe-step">
+                            <span class="pipe-num">01</span>
+                            <strong>Data Auditing &amp; Cleaning</strong>
+                            <p>Ingested 235,795 raw URLs, resolved 425 duplicate URL entries, and verified label consistency (0 label conflicts).</p>
+                        </div>
+                        <div class="pipe-step">
+                            <span class="pipe-num">02</span>
+                            <strong>21 Lexical Features</strong>
+                            <p>Extracts URL/domain lengths, subdomain depth, Shannon entropy, IP detection, HTTPS flag, punycode, shorteners, and keyword/pattern counts.</p>
+                        </div>
+                        <div class="pipe-step">
+                            <span class="pipe-num">03</span>
+                            <strong>Random Forest &amp; XGBoost</strong>
+                            <p>Trained on 164,759 stratified samples and benchmarked on 35,305 validation URLs achieving 99.57% accuracy and 0.9976 ROC-AUC.</p>
+                        </div>
+                        <div class="pipe-step">
+                            <span class="pipe-num">04</span>
+                            <strong>Real-Time Explainability</strong>
+                            <p>Provides per-model consensus, human-readable risk signals, global feature drivers, bulk CSV scanning, and persistent SQLite scan history.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="two-col">
+                    <div class="card">
+                        <h3>Architecture &amp; Modules</h3>
+                        <ul class="about-list">
+                            <li><code>src/feature_extraction.py</code> — 21-feature URL parser &amp; Shannon entropy calculator</li>
+                            <li><code>src/train_model.py</code> &amp; <code>src/train_xgboost.py</code> — Model training pipelines</li>
+                            <li><code>src/prediction.py</code> — Multi-model inference &amp; ensemble scoring</li>
+                            <li><code>src/explainability.py</code> — Signal rules &amp; Random Forest feature attribution</li>
+                            <li><code>src/database.py</code> — SQLite persistence for scan history</li>
+                            <li><code>app.py</code> — Localhost HTTP server &amp; JSON REST API</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>Security &amp; Label Convention</h3>
+                        <ul class="about-list">
+                            <li><strong>Zero-Fetch Inspection:</strong> Never makes outbound HTTP requests to suspicious target URLs during classification.</li>
+                            <li><strong>Model Labels:</strong> <code>0 = Phishing</code>, <code>1 = Legitimate</code> (mapped consistently across training, evaluation, and live inference).</li>
+                            <li><strong>Ensemble Mode:</strong> Averages phishing probabilities from Random Forest and XGBoost for balanced precision and recall.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="chart-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <h3 id="modal-title">Chart Preview</h3>
+                <button type="button" id="modal-close" class="clear-input-btn" aria-label="Close modal">&times;</button>
+            </div>
+            <img id="modal-img" src="" alt="Evaluation chart">
+            <p id="modal-caption" class="muted"></p>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

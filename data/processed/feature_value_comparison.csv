@@ -1,0 +1,7 @@
+Original Feature,PhishGuard Feature,Compared Rows,Matching Values,Mismatching Values,Match Percentage
+URLLength,url_length,235370,48428,186942,20.58
+DomainLength,domain_length,235370,235334,36,99.98
+IsDomainIP,uses_ip_address,235370,235340,30,99.99
+IsHTTPS,has_https,235370,234877,493,99.79
+NoOfSubDomain,num_subdomains,235370,235362,8,100.0
+NoOfDegitsInURL,num_digits,235370,234160,1210,99.49

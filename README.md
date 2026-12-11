@@ -1,44 +1,41 @@
 # PhishGuard
 
-PhishGuard is a local phishing-URL inspection dashboard. It extracts 21
-lexical URL features, scores URLs with trained Random Forest and XGBoost
-models, and saves scan history in a local SQLite database. Scanning is
-performed from the URL text only; the app does not visit the submitted URL.
-
-## Requirements
-
-- Windows
-- Python 3.13
-- The trained model files in `models/`
-
-The Python package versions are pinned in `requirements.txt` to match the
-included model artifacts.
+PhishGuard is a Streamlit dashboard for inspecting suspicious URLs with trained
+Random Forest and XGBoost models. It extracts 21 URL features and scans the
+submitted text only; it does not visit or download pages from submitted URLs.
 
 ## Run locally
 
-From the project directory, install the dependencies and start the app:
+Use Python 3.13 to match the included model artifacts:
 
 ```powershell
 py -3.13 -m pip install -r requirements.txt
-py -3.13 app.py
+py -3.13 -m streamlit run app.py
 ```
 
-Open [http://localhost:8000](http://localhost:8000) in your browser. Keep the
-terminal open while using the dashboard and press `Ctrl+C` to stop the server.
-If port 8000 is already in use, choose another port:
+Streamlit opens the dashboard at `http://localhost:8501`.
 
-```powershell
-$env:PORT = "8001"
-py -3.13 app.py
-```
+## Deploy on Streamlit Community Cloud
 
-## Dashboard features
+1. Connect the GitHub repository `jaya3114/phishguard-ai-phishing-detection`.
+2. Select the `main` branch and `app.py` as the app file.
+3. In **Advanced settings**, choose Python 3.13 to match the trained models.
+4. Deploy. Future pushes to `main` trigger a redeploy.
 
-- Real-time URL inspection with ensemble, Random Forest, or XGBoost scoring
-- Bulk scans of up to 50 URLs, with CSV export
-- Model benchmarks, evaluation charts, and feature explanations
-- Searchable scan history stored in `data/processed/scan_history.db`
-- Dataset and engineered-feature summaries
+The app's scan history uses a local SQLite database. Community Cloud's local
+filesystem is not durable, so history may be cleared when the app restarts or
+is redeployed.
+
+## Features
+
+- Single and batch URL scans with ensemble, Random Forest, or XGBoost scoring
+- Risk scores, model probabilities, extracted URL features, and risk signals
+- CSV download for batch results
+- Recent scan history and validation metrics
+
+The trained model files, evaluation figures, and small runtime metric files are
+included in the repository. The large raw and intermediate datasets, local
+database, and Python cache files are excluded.
 
 ## Run tests
 

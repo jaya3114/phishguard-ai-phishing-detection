@@ -70,16 +70,17 @@ def get_recent_scans(limit=15):
     """Return recent scans and aggregate totals."""
     init_db()
     with _get_connection() as conn:
-        rows = conn.execute(
-            """
+        query = """
             SELECT id, url, verdict, is_phishing, risk_score,
                    risk_level, active_model, scanned_at
             FROM scan_history
             ORDER BY id DESC
-            LIMIT ?
-            """,
-            (limit,),
-        ).fetchall()
+        """
+        if limit is not None:
+            query += " LIMIT ?"
+            rows = conn.execute(query, (limit,)).fetchall()
+        else:
+            rows = conn.execute(query).fetchall()
 
         stats_row = conn.execute(
             """

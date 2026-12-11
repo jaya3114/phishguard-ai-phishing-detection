@@ -28,10 +28,12 @@ is redeployed.
 
 ## Features
 
-- Single and batch URL scans with ensemble, Random Forest, or XGBoost scoring
-- Risk scores, model probabilities, extracted URL features, and risk signals
-- CSV download for batch results
-- Recent scan history and validation metrics
+- Persistent sidebar navigation for URL scanning, batch scans, history, and model performance
+- Single URL predictions with phishing probability, risk level, model probabilities, and detection indicators
+- CSV upload or pasted URL batches with real model predictions, summaries, risk charts, and CSV downloads
+- Searchable, filterable SQLite scan history with timestamps and risk details
+- Dataset-based accuracy, precision, recall, F1-score, confusion matrices, and model charts
+- Responsive glass-style dashboard with a nine-shade green digital-wave and shield background
 
 The trained model files, evaluation figures, and small runtime metric files are
 included in the repository. The large raw and intermediate datasets, local
